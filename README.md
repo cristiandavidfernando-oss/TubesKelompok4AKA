@@ -1,23 +1,20 @@
-# Tourism Finder — Tugas Besar AKA Nomor 114
+# Tugas Besar AKA — Kelompok 4
 
-Website pencarian kategori destinasi wisata menggunakan algoritma Naive String Matching iteratif dan rekursif.
+## Tourism Finder
+Website pencarian kategori destinasi wisata menggunakan algoritma Naive String Matching iteratif dan rekursif (Topik 114).
 
-## Menjalankan aplikasi
-Buka `index.html` dengan browser modern. Website berjalan secara lokal tanpa instalasi dan tanpa koneksi internet.
+### File proyek
+- `index.html` — website Tourism Finder.
+- `Laporan_Tubes_Tourism_Finder.md` — laporan tugas besar lengkap dalam format Markdown.
+- `grafik_running_time.svg` — grafik benchmark untuk laporan.
+- `hasil_benchmark_python.csv` — data pengukuran benchmark Python.
+- `README.md` — petunjuk proyek.
 
-## Fitur
-- Pencarian kategori wisata: pantai, gunung, dan budaya.
-- Pilihan algoritma iteratif, rekursif, atau perbandingan.
-- Input size pencarian dan benchmark yang dapat diisi manual (1–10.000 destinasi).
-- Tabel hasil perbandingan running time.
-- Grafik running time.
+### Menjalankan website
+Buka `index.html` dengan browser modern. Untuk publikasi, aktifkan GitHub Pages dari Settings → Pages, pilih Deploy from a branch, branch `main`, folder `/(root)`.
 
-## Algoritma
-- Iteratif: memeriksa setiap posisi awal yang mungkin menggunakan perulangan.
-- Rekursif: membagi rentang posisi awal secara seimbang hingga setiap posisi diperiksa.
-- Kompleksitas waktu keduanya: O((n-m+1)m), disederhanakan menjadi O(nm).
-- Ruang tambahan iteratif: O(1).
-- Ruang stack rekursif: O(log n).
+### Fitur website
+Pencarian kategori pantai, gunung, dan budaya; pemilihan algoritma iteratif/rekursif; input size manual; tabel perbandingan running time; dan grafik.
 
-## Catatan
-Dataset destinasi pada aplikasi adalah data contoh/dummy. Waktu benchmark berubah sesuai perangkat dan browser. Untuk laporan final, lengkapi identitas anggota kelompok dan lakukan pengujian ulang pada perangkat yang digunakan.
+### Catatan akademik
+Data destinasi di website masih berupa data dummy. Isi identitas anggota pada laporan dan lakukan benchmark ulang pada komputer kelompok sebelum pengumpulan.
