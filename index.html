@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tourism Finder | Naive String Matching</title>
+<style>
+:root{--navy:#123047;--teal:#168b83;--cream:#f5f7f4;--ink:#18313d;--muted:#647783}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--cream);color:var(--ink)}
+header{background:linear-gradient(120deg,#123047,#176c70);color:white;padding:34px max(6%,calc((100% - 1100px)/2))}
+header h1{margin:0 0 8px;font-size:34px}header p{margin:0;color:#d9eeee}
+main{max-width:1100px;margin:26px auto;padding:0 18px}.hero{background:white;border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 5px 20px #15374a12}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;align-items:end}
+label{display:block;font-weight:bold;font-size:13px;margin-bottom:7px}select,input,button{width:100%;padding:12px;border:1px solid #cbd7d9;border-radius:9px;font-size:14px}
+button{background:var(--teal);color:white;border:0;font-weight:bold;cursor:pointer}button:hover{filter:brightness(.93)}
+.small{font-size:13px;color:var(--muted);line-height:1.5}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.stat{background:#e9f4f1;padding:15px;border-radius:12px}.stat b{display:block;font-size:24px;color:#126c67;margin-top:5px}
+table{width:100%;border-collapse:collapse;margin-top:12px;background:white}th,td{padding:11px;border-bottom:1px solid #e4ebec;text-align:left;font-size:14px}th{background:#edf4f3}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.pill{background:#e5f1ef;color:#176c70;padding:7px 11px;border-radius:20px;font-size:13px}
+.result{background:#f0f8f6;padding:14px;border-radius:10px;margin-top:14px;line-height:1.6}
+canvas{width:100%;max-height:360px;background:white;border-radius:12px;margin-top:10px}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+@media(max-width:600px){header h1{font-size:27px}}
+</style>
+</head>
+<body>
+<header><h1>Tourism Finder</h1><p>Temukan kategori destinasi wisata dengan Naive String Matching</p></header>
+<main>
+<section class="hero">
+<h2>Jelajahi kategori wisata</h2>
+<p class="small">Pilih kategori untuk menghitung frekuensi kemunculannya pada kumpulan deskripsi destinasi wisata. Pencarian menghitung kecocokan yang saling tumpang tindih dan tidak membedakan huruf besar/kecil.</p>
+<div class="pills"><span class="pill">Pantai</span><span class="pill">Gunung</span><span class="pill">Budaya</span></div>
+<div class="controls">
+<div><label for="category">Kategori wisata</label><select id="category"><option value="pantai">Pantai</option><option value="gunung">Gunung</option><option value="budaya">Budaya</option></select></div>
+<div><label for="algorithm">Algoritma</label><select id="algorithm"><option value="both">Bandingkan keduanya</option><option value="iterative">Iteratif</option><option value="recursive">Rekursif</option></select></div>
+<div><label for="size">Input size (jumlah destinasi)</label><input id="size" type="number" min="1" max="10000" value="100"></div>
+<div><button onclick="runSearch()">Cari kategori</button></div>
+</div>
+<div id="searchResult" class="result">Masukkan ukuran data, pilih kategori, lalu tekan Cari kategori.</div>
+</section>
+<section class="hero">
+<h2>Perbandingan kinerja algoritma</h2>
+<p class="small">Pengujian menjalankan kedua algoritma pada ukuran data yang dipilih. Waktu diukur di browser sehingga dapat berbeda menurut perangkat dan browser.</p>
+<div class="controls">
+<div><label for="benchSize">Ukuran input maksimum (jumlah destinasi)</label><input id="benchSize" type="number" min="1" max="10000" step="1" value="1000" placeholder="Masukkan 1–10.000"><p class="small">Masukkan bilangan bulat dari 1 sampai 10.000.</p></div>
+<div><button onclick="runBenchmark()">Uji dan bandingkan</button></div>
+</div>
+<div id="benchmarkResult" class="small">Belum ada pengujian.</div>
+<table><thead><tr><th>Ukuran input</th><th>Iteratif (ms)</th><th>Rekursif (ms)</th><th>Frekuensi</th></tr></thead><tbody id="benchmarkRows"><tr><td colspan="4">Jalankan pengujian untuk menampilkan hasil.</td></tr></tbody></table>
+<canvas id="chart" width="950" height="340"></canvas>
+</section>
+<section class="hero">
+<h2>Daftar destinasi contoh</h2>
+<p class="small">Data contoh dibuat secara lokal untuk demonstrasi dan pengujian algoritma, bukan data resmi pariwisata.</p>
+<table><thead><tr><th>Destinasi</th><th>Deskripsi</th></tr></thead><tbody id="destinations"></tbody></table>
+</section>
+</main>
+<footer>Tourism Finder · Tugas Besar Analisis Kompleksitas Algoritma · Naive String Matching</footer>
+<script>
+const places=[
+["Pantai Menganti","Pantai dengan pasir putih, tebing hijau, dan pemandangan laut yang indah."],
+["Gunung Bromo","Gunung dengan panorama matahari terbit dan lautan pasir."],
+["Desa Adat Penglipuran","Wisata budaya dengan rumah tradisional dan tata desa yang terjaga."],
+["Pantai Kuta","Pantai populer untuk menikmati matahari terbenam dan aktivitas bahari."],
+["Gunung Merapi","Gunung dengan jalur pendakian dan wisata alam di sekitarnya."],
+["Keraton Yogyakarta","Wisata budaya yang mengenalkan sejarah dan tradisi Jawa."]
+];
+const $=id=>document.getElementById(id);
+function buildText(count){let a=[];for(let i=0;i<count;i++){let p=places[i%places.length];a.push(p[0]+". "+p[1]);}return a.join(" ").toLowerCase();}
+function matchAt(text,pattern,start){let j=0;while(j<pattern.length&&text[start+j]===pattern[j])j++;return j===pattern.length;}
+function iterative(text,pattern){let total=0;for(let i=0;i<=text.length-pattern.length;i++)if(matchAt(text,pattern,i))total++;return total;}
+function recursive(text,pattern){let last=text.length-pattern.length;if(last<0)return 0;function scan(left,right){if(left>right)return 0;if(left===right)return matchAt(text,pattern,left)?1:0;let mid=Math.floor((left+right)/2);return scan(left,mid)+scan(mid+1,right);}return scan(0,last);}
+function runSearch(){let n=Math.max(1,Math.min(10000,Number($("size").value)||1));$("size").value=n;let text=buildText(n),p=$("category").value,mode=$("algorithm").value;let start=performance.now(),a=iterative(text,p),ti=performance.now()-start;start=performance.now();let b=recursive(text,p),tr=performance.now()-start;let selected=mode==="iterative"?`Iteratif: ${a} kemunculan (${ti.toFixed(4)} ms)`:mode==="recursive"?`Rekursif: ${b} kemunculan (${tr.toFixed(4)} ms)`:`Iteratif: ${a} (${ti.toFixed(4)} ms)<br>Rekursif: ${b} (${tr.toFixed(4)} ms)`;$("searchResult").innerHTML=`<b>Hasil pencarian kategori ${p}:</b><br>${selected}<br><span class="small">Jumlah destinasi: ${n} · Panjang teks: ${text.length.toLocaleString("id-ID")} karakter.</span>`;}
+function runBenchmark(){let max=Number($("benchSize").value);if(!Number.isInteger(max)||max<1||max>10000){$("benchmarkResult").textContent="Masukkan bilangan bulat antara 1 dan 10.000.";return;}let sizes=[1,10,20,50,100,500,1000,5000,10000].filter(x=>x<=max);if(!sizes.includes(max))sizes.push(max);let rows=[],data=[];for(let n of sizes){let text=buildText(n),p=$("category").value;let t=performance.now(),a=iterative(text,p),ti=performance.now()-t;t=performance.now();let b=recursive(text,p),tr=performance.now()-t;rows.push(`<tr><td>${n.toLocaleString("id-ID")}</td><td>${ti.toFixed(4)}</td><td>${tr.toFixed(4)}</td><td>${a}</td></tr>`);data.push([n,ti,tr]);}
+$("benchmarkRows").innerHTML=rows.join("");$("benchmarkResult").textContent="Pengujian selesai. Hasil waktu merupakan pengukuran aktual pada browser/perangkat saat pengujian.";
+drawChart(data);}
+function drawChart(data){let c=$("chart"),ctx=c.getContext("2d"),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);let pad=55,max=Math.max(0.01,...data.flatMap(d=>[d[1],d[2]]))*1.15;ctx.strokeStyle="#d8e2e3";ctx.fillStyle="#536975";ctx.font="13px Arial";for(let i=0;i<=5;i++){let y=h-pad-(h-2*pad)*i/5;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(w-pad,y);ctx.stroke();ctx.fillText((max*i/5).toFixed(3),7,y+4);}ctx.fillText("Ukuran input",w/2-35,h-12);function line(index,color){ctx.strokeStyle=color;ctx.lineWidth=3;ctx.beginPath();data.forEach((d,i)=>{let x=pad+(w-2*pad)*(data.length===1?0.5:i/(data.length-1)),y=h-pad-(h-2*pad)*d[index]/max;if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});ctx.stroke();data.forEach((d,i)=>{let x=pad+(w-2*pad)*(data.length===1?0.5:i/(data.length-1)),y=h-pad-(h-2*pad)*d[index]/max;ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fill();});}line(1,"#168b83");line(2,"#d28b36");ctx.fillStyle="#168b83";ctx.fillRect(w-210,18,14,4);ctx.fillStyle="#18313d";ctx.fillText("Iteratif",w-190,24);ctx.fillStyle="#d28b36";ctx.fillRect(w-125,18,14,4);ctx.fillStyle="#18313d";ctx.fillText("Rekursif",w-105,24);data.forEach((d,i)=>{let x=pad+(w-2*pad)*(data.length===1?0.5:i/(data.length-1));ctx.fillStyle="#536975";ctx.fillText(d[0],x-12,h-pad+20);});}
+function showPlaces(){$("destinations").innerHTML=places.map(p=>`<tr><td>${p[0]}</td><td>${p[1]}</td></tr>`).join("");}
+showPlaces();
+</script>
+</body></html>
