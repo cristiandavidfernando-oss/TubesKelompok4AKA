@@ -5,6 +5,7 @@ Website pencarian kategori destinasi wisata menggunakan algoritma Naive String M
 
 ### File proyek
 - `index.html` — website Tourism Finder.
+- `Laporan_Tubes_Tourism_Finder.docx` — laporan tugas besar dalam format Word.
 - `Laporan_Tubes_Tourism_Finder.md` — laporan tugas besar lengkap dalam format Markdown.
 - `grafik_running_time.svg` — grafik benchmark untuk laporan.
 - `hasil_benchmark_python.csv` — data pengukuran benchmark Python.
