@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="500" viewBox="0 0 920 500">
+<rect width="920" height="500" fill="#ffffff"/>
+<text x="460" y="35" font-family="Arial" font-size="22" text-anchor="middle" fill="#18313d">Perbandingan Running Time Naive String Matching</text>
+<g stroke="#d8e2e3" stroke-width="1">
+<line x1="90" y1="420" x2="870" y2="420"/><line x1="90" y1="340" x2="870" y2="340"/><line x1="90" y1="260" x2="870" y2="260"/><line x1="90" y1="180" x2="870" y2="180"/><line x1="90" y1="100" x2="870" y2="100"/>
+</g>
+<g font-family="Arial" font-size="12" fill="#536975" text-anchor="end">
+<text x="80" y="424">0</text><text x="80" y="344">0.5</text><text x="80" y="264">1.0</text><text x="80" y="184">1.5</text><text x="80" y="104">2.0</text>
+</g>
+<line x1="90" y1="100" x2="90" y2="420" stroke="#536975"/><line x1="90" y1="420" x2="870" y2="420" stroke="#536975"/>
+<text x="480" y="475" text-anchor="middle" font-family="Arial" font-size="14" fill="#18313d">Ukuran input (karakter)</text>
+<text x="24" y="260" transform="rotate(-90 24 260)" text-anchor="middle" font-family="Arial" font-size="14" fill="#18313d">Running time (ms)</text>
+<polyline points="90,420 187,420 284,420 382,419 479,419 577,414 674,408 772,354 870,265" fill="none" stroke="#168b83" stroke-width="3"/>
+<polyline points="90,420 187,420 284,419 382,418 479,417 577,402 674,381 772,200 870,106" fill="none" stroke="#d28b36" stroke-width="3"/>
+<g fill="#168b83"><circle cx="90" cy="420" r="4"/><circle cx="187" cy="420" r="4"/><circle cx="284" cy="420" r="4"/><circle cx="382" cy="419" r="4"/><circle cx="479" cy="419" r="4"/><circle cx="577" cy="414" r="4"/><circle cx="674" cy="408" r="4"/><circle cx="772" cy="354" r="4"/><circle cx="870" cy="265" r="4"/></g>
+<g fill="#d28b36"><circle cx="90" cy="420" r="4"/><circle cx="187" cy="420" r="4"/><circle cx="284" cy="419" r="4"/><circle cx="382" cy="418" r="4"/><circle cx="479" cy="417" r="4"/><circle cx="577" cy="402" r="4"/><circle cx="674" cy="381" r="4"/><circle cx="772" cy="200" r="4"/><circle cx="870" cy="106" r="4"/></g>
+<g font-family="Arial" font-size="12" fill="#536975" text-anchor="middle">
+<text x="90" y="440">1</text><text x="187" y="440">10</text><text x="284" y="440">20</text><text x="382" y="440">50</text><text x="479" y="440">100</text><text x="577" y="440">500</text><text x="674" y="440">1k</text><text x="772" y="440">5k</text><text x="870" y="440">10k</text>
+</g>
+<rect x="640" y="52" width="16" height="4" fill="#168b83"/><text x="663" y="58" font-family="Arial" font-size="13" fill="#18313d">Iteratif</text>
+<rect x="740" y="52" width="16" height="4" fill="#d28b36"/><text x="763" y="58" font-family="Arial" font-size="13" fill="#18313d">Rekursif</text>
+</svg>
