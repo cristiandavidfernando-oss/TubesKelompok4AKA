@@ -14,6 +14,3 @@ Buka `index.html` dengan browser modern. Untuk publikasi, aktifkan GitHub Pages 
 
 ### Fitur website
 Pencarian kategori pantai, gunung, dan budaya; pemilihan algoritma iteratif/rekursif; input size manual; tabel perbandingan running time; dan grafik.
-
-### Catatan akademik
-Data destinasi di website masih berupa data dummy. Isi identitas anggota pada laporan dan lakukan benchmark ulang pada komputer kelompok sebelum pengumpulan.
